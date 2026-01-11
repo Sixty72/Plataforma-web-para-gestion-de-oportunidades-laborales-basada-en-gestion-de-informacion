@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Laboral</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container" id="authContainer">
+        <div class="auth-box">
+            <h1>Sistema de Gestión Laboral</h1>
+            <p class="subtitle">Plataforma Web para Oportunidades Laborales</p>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showLogin()">Iniciar Sesión</button>
+                <button class="tab-btn" onclick="showRegister()">Registrarse</button>
+            </div>
+
+            <div id="loginForm" class="form-container">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <input type="email" id="loginEmail" required placeholder="usuario@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+            </div>
+
+            <div id="registerForm" class="form-container" style="display: none;">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Nombre completo</label>
+                        <input type="text" id="regName" required placeholder="Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <input type="email" id="regEmail" required placeholder="usuario@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="regPassword" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de usuario</label>
+                        <select id="regType" required>
+                            <option value="postulante">Buscador de empleo</option>
+                            <option value="empleador">Empleador</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Crear cuenta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <header>
+            <div class="header-content">
+                <h2>Panel de Estadísticas</h2>
+                <div class="user-info">
+                    <span id="userName"></span>
+                    <button onclick="handleLogout()" class="btn-logout">Cerrar sesión</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Usuarios Registrados</h3>
+                    <div class="stat-number">247</div>
+                    <p>Total de usuarios en la plataforma</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Ofertas Publicadas</h3>
+                    <div class="stat-number">89</div>
+                    <p>Oportunidades laborales activas</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Postulaciones</h3>
+                    <div class="stat-number">523</div>
+                    <p>Aplicaciones enviadas</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Tasa de Éxito</h3>
+                    <div class="stat-number">78%</div>
+                    <p>Tareas completadas sin ayuda</p>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>Tiempo Promedio por Tarea (segundos)</h3>
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <div class="bar-label">Ver oferta</div>
+                            <div class="bar-wrapper">
+                                <div class="bar" style="width: 30%;" data-value="12"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Postular</div>
+                            <div class="bar-wrapper">
+                                <div class="bar" style="width: 45%;" data-value="18"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Publicar oferta</div>
+                            <div class="bar-wrapper">
+                                <div class="bar" style="width: 75%;" data-value="30"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Editar oferta</div>
+                            <div class="bar-wrapper">
+                                <div class="bar" style="width: 90%;" data-value="36"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Buscar</div>
+                            <div class="bar-wrapper">
+                                <div class="bar" style="width: 60%;" data-value="24"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Distribución de Estados de Postulaciones</h3>
+                    <div class="pie-chart-container">
+                        <canvas id="pieChart" width="300" height="300"></canvas>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4CAF50;"></span>
+                            <span>Aceptadas (23%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FFC107;"></span>
+                            <span>En revisión (45%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #2196F3;"></span>
+                            <span>Enviadas (18%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #f44336;"></span>
+                            <span>Rechazadas (14%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h3>Evaluación de Usabilidad - Resultados</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tarea</th>
+                            <th>Tasa de Éxito</th>
+                            <th>Tiempo Promedio</th>
+                            <th>Errores Comunes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Registrarse</td>
+                            <td>95%</td>
+                            <td>45 seg</td>
+                            <td>Validación de email</td>
+                        </tr>
+                        <tr>
+                            <td>Publicar oferta</td>
+                            <td>88%</td>
+                            <td>2.5 min</td>
+                            <td>Campos obligatorios</td>
+                        </tr>
+                        <tr>
+                            <td>Ver detalle oferta</td>
+                            <td>98%</td>
+                            <td>12 seg</td>
+                            <td>Ninguno</td>
+                        </tr>
+                        <tr>
+                            <td>Postular</td>
+                            <td>92%</td>
+                            <td>18 seg</td>
+                            <td>Postulación duplicada</td>
+                        </tr>
+                        <tr>
+                            <td>Editar oferta</td>
+                            <td>76%</td>
+                            <td>36 seg</td>
+                            <td>Ubicación del botón</td>
+                        </tr>
+                        <tr>
+                            <td>Búsqueda y filtrado</td>
+                            <td>82%</td>
+                            <td>24 seg</td>
+                            <td>Filtros poco claros</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-section">
+                <h3>Módulos Implementados</h3>
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <div class="module-number">M1</div>
+                        <h4>Gestión de Usuarios</h4>
+                        <p>Registro, inicio de sesión y perfil de usuario</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-number">M2</div>
+                        <h4>Gestión de Ofertas</h4>
+                        <p>Creación, edición y cierre de ofertas laborales</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-number">M3</div>
+                        <h4>Gestión de Postulaciones</h4>
+                        <p>Formulario y registro de estados de postulación</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-number">M4</div>
+                        <h4>Búsqueda y Filtrado</h4>
+                        <p>Filtros por categoría y palabras clave</p>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-number">M5</div>
+                        <h4>Panel de Administración</h4>
+                        <p>Control básico y reportes simples</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
