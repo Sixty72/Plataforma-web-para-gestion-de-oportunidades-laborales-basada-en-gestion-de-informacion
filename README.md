@@ -1,6 +1,9 @@
 # Plataforma-web-para-gestion-de-oportunidades-laborales-basada-en-gestion-de-informacion
 💼 Plataforma Web para la Gestión de Oportunidades Laborales
+
 📖 Introducción
+
+Enlace de pagina: https://sixty72.github.io/Plataforma-web-para-gestion-de-oportunidades-laborales-basada-en-gestion-de-informacion/
 
 En la actualidad, muchas actividades se organizan a través de plataformas digitales, y el ámbito laboral no es la excepción. Las plataformas web se utilizan para publicar ofertas, registrar postulaciones y mantener la comunicación entre empleadores y personas que buscan empleo. Desde el enfoque de los Sistemas de Información, un sistema no solo almacena datos, sino que organiza procesos, usuarios y reglas para que la información apoye decisiones y acciones.
 
